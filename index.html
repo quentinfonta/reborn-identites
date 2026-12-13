@@ -2743,7 +2743,7 @@ const SCAN_THEMES=[
     ]
   },
   {
-    id:"abandon",title:"Guérir de l'abandon",icon:"🏠",
+    id:"abandon",title:"Sortir de l'abandon",icon:"🏠",
     desc:"Sortir de la peur d'être abandonné et se sentir enfin chez soi",
     chapters:[
       {title:"Ce qui t'empêche",intro:"Quelque chose t'empêche de toucher cette blessure — parce qu'elle est profonde.",
@@ -2831,7 +2831,7 @@ const SCAN_THEMES=[
   },
   {
     id:"trahison",title:"Sortir de la trahison",icon:"🔓",
-    desc:"Guérir des blessures de trahison et retrouver la paix",
+    desc:"Traverser la trahison et retrouver la paix",
     chapters:[
       {title:"Ce qui t'empêche",intro:"Quelque chose t'empêche de toucher cette blessure — souvent une colère ou une honte enfouie.",
        ids:["blindé","enkysté","durci","congelé","anesthésié","dissocié","retenu","refoulé","barricadé","cadenassé","muselé"],
@@ -2893,8 +2893,8 @@ const SCAN_THEMES=[
     ]
   },
   {
-    id:"blessure",title:"Guérir ses blessures",icon:"💔",
-    desc:"Cicatriser ce qui a été blessé en soi",
+    id:"blessure",title:"Traverser ses blessures",icon:"💔",
+    desc:"Traverser ce qui t'a blessé",
     chapters:[
       {title:"Ce qui t'empêche",intro:"Les blessures profondes sont souvent protégées par une couche de protection épaisse.",
        ids:["blindé","enkysté","anesthésié","dissocié","coupé","durci","congelé","retenu","refoulé","barricadé","muselé"],
@@ -2908,7 +2908,7 @@ const SCAN_THEMES=[
       {title:"Ce que tu as porté",intro:"La blessure non traitée devient un poids qu'on porte partout.",
        ids:["meurtri","traumatisé","hanté","taraudé","rongé","miné","sapé","usé","abîmé","détérioré","dégradé","épuisé","vidé","éteint","estropié","creusé","criblé","saoulé","assombri","obscurci"],
        essentials:["traumatisé","hanté","taraudé","usé","abîmé","épuisé","éteint","estropié","creusé","criblé","saoulé","assombri","obscurci"]},
-      {title:"La cicatrice et la guérison",intro:"Une cicatrice n'est pas une faiblesse. C'est la preuve que tu as survécu.",
+      {title:"La cicatrice",intro:"Une cicatrice n'est pas une faiblesse. C'est la preuve que tu as survécu.",
        ids:["guéri","cicatrisé","réparé","restauré","ressuscité","ressourcé","renouvelé","régénéré","reconstruit","relevé","redressé","revitalisé","rechargé","reposé","soulagé","libéré"],
        essentials:["guéri","cicatrisé","soulagé","relevé","libéré"]}
     ]
@@ -3034,7 +3034,7 @@ const SCAN_THEMES=[
       {title:"Ce que la dissociation a créé",intro:"Coupé de toi, tu as perdu accès à une partie de ta vie.",
        ids:["perdu","égaré","confus","déboussolé","désorienté","éparpillé","dispersé","absent","vidé","éteint","anesthésié","neutralisé","désactivé","dérivé","désaligné","errant","dévié","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé"],
        essentials:["perdu","égaré","déboussolé","désorienté","éparpillé","dispersé","éteint","anesthésié","désactivé","dérivé","désaligné","errant","dévié","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé"]},
-      {title:"Revenir à soi",intro:"Revenir dans son corps est le premier acte de guérison.",
+      {title:"Revenir à soi",intro:"Revenir dans son corps est le premier acte du travail.",
        ids:["reconnecté","revitalisé","rechargé","ancré","enraciné","centré","stabilisé","réchauffé","régénéré","ressuscité","restauré","ressourcé","reposé","libéré","déployé","ouvert"],
        essentials:["reconnecté","ancré","centré","réchauffé","libéré"]}
     ]
@@ -3103,6 +3103,50 @@ const SCAN_THEMES=[
     ]
   }
 ];
+
+// ─── ÉTAPES DU PARCOURS (5 étapes regroupant les 22 thèmes) ─────────────────
+// Pour déplacer un thème : changer son id de tableau. L'ordre ici = l'ordre d'affichage.
+const ETAPES=[
+  {id:"e1",n:1,title:"Revenir dans ton corps",desc:"Tu recommences à sentir ce qui se passe en toi. C'est le socle.",
+   themes:["securite","ouvrir_porte","corps","dissociation","epuisement"]},
+  {id:"e2",n:2,title:"Lâcher ce qui te retient",desc:"Ce qui te freine et ce qu'on t'a programmé : tu commences à le voir et à le relâcher.",
+   themes:["lacher_prise","liberte","deconditionnement"]},
+  {id:"e3",n:3,title:"Traverser ce que tu as vécu",desc:"L'abandon, la trahison, ce que tu as subi : tu le traverses au lieu de le porter.",
+   themes:["abandon","trahison","blessure","limites","faire_confiance","etre_aime"]},
+  {id:"e4",n:4,title:"Défaire ce que tu crois de toi",desc:"« Je ne vaux rien », « c'est ma faute » : ces verdicts sont travaillés un par un.",
+   themes:["honte","culpabilite","valeur","exister"]},
+  {id:"e5",n:5,title:"Te reconstruire, passer à l'action",desc:"Tu poses de quoi tenir, puis tu passes à l'action malgré le regard des autres.",
+   themes:["effondrement","sens","reconstruction","figement"]}
+];
+function etapeOf(themeId){return ETAPES.find(et=>et.themes.includes(themeId))||null;}
+function etapeOrderedThemes(){
+  const out=[];
+  ETAPES.forEach(et=>et.themes.forEach(id=>{const t=SCAN_THEMES.find(x=>x.id===id);if(t)out.push(t);}));
+  SCAN_THEMES.forEach(t=>{if(!out.includes(t))out.push(t);}); // sécurité : thème non classé = à la fin
+  return out;
+}
+// État d'une étape : "pose" (validé par le coach) ou "en_cours" (première étape non posée). Aucun autre état.
+function etapeStates(){
+  const saved=(typeof currentProfile!=="undefined"&&currentProfile&&currentProfile.etapes)||{};
+  let current=true; const res={};
+  ETAPES.forEach(et=>{
+    const posed=!!(saved[et.id]&&saved[et.id].pose);
+    res[et.id]=posed?"pose":(current?"en_cours":"");
+    if(!posed)current=false;
+  });
+  return res;
+}
+function etapeHeaderHtml(et){
+  const st=etapeStates()[et.id];
+  const pill=st==="pose"?`<span style="font-size:9px;padding:2px 8px;border-radius:20px;background:rgba(120,180,120,0.15);color:#8fc98f;border:1px solid rgba(120,180,120,0.35);white-space:nowrap;">Posé</span>`
+    :st==="en_cours"?`<span style="font-size:9px;padding:2px 8px;border-radius:20px;background:rgba(200,184,154,0.12);color:var(--accent);border:1px solid rgba(200,184,154,0.4);white-space:nowrap;">En cours</span>`:"";
+  return `<div class="etape-header" style="grid-column:1/-1;margin:1.1rem 0 0.35rem;">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <div style="font-size:10px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;">Étape ${et.n} · ${et.title}</div>${pill}
+    </div>
+    <div style="font-size:11px;color:var(--text-faint);line-height:1.5;margin-top:3px;">${et.desc}</div>
+  </div>`;
+}
 
 let DATA=[...DEFAULT_DATA];
 let currentProfile=null,SESSIONS=[],checked=new Set(),reviewDates={},pinnedIds=new Set();
@@ -3828,6 +3872,31 @@ function adminRenderClientsTable(filter=""){
   </table>`;
 }
 
+async function adminSaveEtapes(profileId){
+  const p=ADMIN_PROFILES.find(x=>x.id===profileId); if(!p)return false;
+  try{
+    await sb("profiles?id=eq."+profileId,{method:"PATCH",body:{etapes:p.etapes||{}},prefer:"return=minimal"});
+    return true;
+  }catch(e){
+    alert("Enregistrement impossible : la colonne « etapes » n'existe pas encore dans Supabase.\nÀ exécuter une fois dans l'éditeur SQL :\n\nalter table profiles add column etapes jsonb default '{}'::jsonb;");
+    return false;
+  }
+}
+async function adminSetEtape(profileId,etapeId,pose){
+  const p=ADMIN_PROFILES.find(x=>x.id===profileId); if(!p)return;
+  const prev=JSON.parse(JSON.stringify(p.etapes||{}));
+  p.etapes=p.etapes||{}; p.etapes[etapeId]=Object.assign({},p.etapes[etapeId],{pose:!!pose});
+  const ok=await adminSaveEtapes(profileId);
+  if(!ok)p.etapes=prev;
+  adminShowClientDetail(profileId);
+}
+async function adminSetEtapeNote(profileId,etapeId,note){
+  const p=ADMIN_PROFILES.find(x=>x.id===profileId); if(!p)return;
+  const prev=JSON.parse(JSON.stringify(p.etapes||{}));
+  p.etapes=p.etapes||{}; p.etapes[etapeId]=Object.assign({},p.etapes[etapeId],{note:String(note||"").slice(0,300)});
+  const ok=await adminSaveEtapes(profileId);
+  if(!ok){p.etapes=prev;adminShowClientDetail(profileId);}
+}
 function adminShowClientDetail(profileId){
   const p=ADMIN_PROFILES.find(x=>x.id===profileId);
   if(!p)return;
@@ -3842,6 +3911,20 @@ function adminShowClientDetail(profileId){
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
       <div><div style="font-size:18px;font-weight:700;">${p.name}</div><div style="font-size:12px;color:var(--text-muted);">${sessions.length} sessions · ${allIds.length} identités</div></div>
       <button onclick="document.getElementById('admin-client-detail').style.display='none'" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:20px;">✕</button>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+      <div style="font-size:11px;font-weight:600;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.25rem;">Étapes du parcours</div>
+      <div style="font-size:11px;color:var(--text-faint);margin-bottom:0.75rem;">« Posé » = validé par toi. La note (ce qui reste dans le corps) n'est visible que dans l'admin.</div>
+      ${ETAPES.map(et=>{
+        const sv=(p.etapes&&p.etapes[et.id])||{};
+        const posed=!!sv.pose;
+        const noteEsc=String(sv.note||"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;");
+        return `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--border);">
+          <div style="flex:1;min-width:180px;font-size:13px;">${et.n}. ${et.title}</div>
+          <button onclick="adminSetEtape('${p.id}','${et.id}',${!posed})" style="padding:4px 12px;border-radius:20px;font-size:11px;cursor:pointer;border:1px solid ${posed?"rgba(120,180,120,0.5)":"var(--border-md)"};background:${posed?"rgba(120,180,120,0.15)":"transparent"};color:${posed?"#8fc98f":"var(--text-muted)"};">${posed?"Posé ✓":"Marquer posé"}</button>
+          <input type="text" value="${noteEsc}" placeholder="Ce qui reste (doute, peur…)" onchange="adminSetEtapeNote('${p.id}','${et.id}',this.value)" style="flex:1 1 100%;font-size:12px;padding:6px 8px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface2);color:var(--text);">
+        </div>`;
+      }).join("")}
     </div>
     <div style="margin-bottom:1.5rem;">
       <div style="font-size:11px;font-weight:600;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.75rem;">Identités travaillées (${allIds.length})</div>
@@ -6482,11 +6565,14 @@ function renderGameThemeSelect(){
   html+=`<div style="margin-bottom:2rem;">
     <div style="display:flex;flex-direction:column;gap:6px;">`;
 
-  SCAN_THEMES.forEach(theme=>{
+  let _lastEt=null;
+  etapeOrderedThemes().forEach(theme=>{
+    const _et=etapeOf(theme.id);
+    if(_et&&_et!==_lastEt){html+=etapeHeaderHtml(_et);_lastEt=_et;}
     const essRem=themeEssRemaining(theme);
     const essTotal=new Set(theme.chapters.slice(0,-1).flatMap(ch=>ch.essentials||[])).size;
     const essDone=essTotal-essRem;
-    const essPct=essTotal>0?Math.round((essDone/essTotal)*100):0;
+    const essPct=essTotal>0?Math.max(0,Math.min(100,Math.round((essDone/essTotal)*100))):0;
     html+=`<div onclick="gameDeckStart('${theme.id}','__essentials__')" style="cursor:pointer;padding:11px 14px;border-radius:var(--radius-lg);border:1px solid rgba(200,184,154,0.2);background:rgba(200,184,154,0.04);transition:all 0.15s;display:flex;align-items:center;gap:12px;"
       onmouseenter="this.style.borderColor='rgba(200,184,154,0.6)';this.style.background='rgba(200,184,154,0.09)'"
       onmouseleave="this.style.borderColor='rgba(200,184,154,0.2)';this.style.background='rgba(200,184,154,0.04)'">
@@ -6545,7 +6631,7 @@ function renderGameChapterSelect(themeId){
   // Chapitre 0 : Essentiels
   const essRemaining=essCards.length;
   const essTotal=essWords.size;
-  const essPct=essTotal>0?Math.round(((essTotal-essRemaining)/essTotal)*100):0;
+  const essPct=essTotal>0?Math.max(0,Math.min(100,Math.round(((essTotal-essRemaining)/essTotal)*100))):0;
   html+=`<div onclick="gameDeckStart('${themeId}','__essentials__')" style="cursor:pointer;padding:14px 16px;border-radius:var(--radius-lg);border:1px solid rgba(200,184,154,0.5);background:rgba(200,184,154,0.07);transition:all 0.18s;display:flex;align-items:center;gap:14px;margin-bottom:0.75rem;"
     onmouseenter="this.style.borderColor='var(--accent)';this.style.background='rgba(200,184,154,0.12)'"
     onmouseleave="this.style.borderColor='rgba(200,184,154,0.5)';this.style.background='rgba(200,184,154,0.07)'">
@@ -7884,7 +7970,17 @@ function renderScan(){
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:0.75rem;color:var(--text-faint);font-size:10px;letter-spacing:1px;text-transform:uppercase;">
           <span style="flex:1;height:1px;background:var(--border);display:block;"></span>Tous les thèmes<span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>`;
     }
-    pickerHtml+=`<div class="scan-themes-grid">${otherThemes.map(makeCard).join("")}</div></div>`;
+    {
+      let _sec="",_last=null,_buf=[];
+      const _flush=()=>{if(_buf.length)_sec+=`<div class="scan-themes-grid">${_buf.join("")}</div>`;_buf=[];};
+      etapeOrderedThemes().filter(t=>otherThemes.includes(t)).forEach(t=>{
+        const _et=etapeOf(t.id);
+        if(_et&&_et!==_last){_flush();_sec+=etapeHeaderHtml(_et);_last=_et;}
+        _buf.push(makeCard(t));
+      });
+      _flush();
+      pickerHtml+=_sec+`</div>`;
+    }
     cont.innerHTML=pickerHtml;
     cont.querySelectorAll(".scan-theme-card").forEach(card=>{
       card.addEventListener("click",()=>{
