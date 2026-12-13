@@ -3108,14 +3108,19 @@ const SCAN_THEMES=[
 // Pour déplacer un thème : changer son id de tableau. L'ordre ici = l'ordre d'affichage.
 const ETAPES=[
   {id:"e1",n:1,title:"Revenir dans ton corps",desc:"Tu recommences à sentir ce qui se passe en toi. C'est le socle.",
+   changes:"écoute de ton corps, présence dans les échanges, énergie en fin de journée, qualité du repos",
    themes:["securite","ouvrir_porte","corps","dissociation","epuisement"]},
   {id:"e2",n:2,title:"Lâcher ce qui te retient",desc:"Ce qui te freine et ce qu'on t'a programmé : tu commences à le voir et à le relâcher.",
+   changes:"besoin de tout contrôler, réaction face à l'autorité, capacité à lâcher ce qui te crispe",
    themes:["lacher_prise","liberte","deconditionnement"]},
   {id:"e3",n:3,title:"Traverser ce que tu as vécu",desc:"L'abandon, la trahison, ce que tu as subi : tu le traverses au lieu de le porter.",
+   changes:"réaction face au silence ou à l'absence de l'autre, confiance accordée, pose de limites, capacité à recevoir",
    themes:["abandon","trahison","blessure","limites","faire_confiance","etre_aime"]},
   {id:"e4",n:4,title:"Défaire ce que tu crois de toi",desc:"« Je ne vaux rien », « c'est ma faute » : ces verdicts sont travaillés un par un.",
+   changes:"poids du regard des autres, prise de place dans ton environnement, affirmation de tes besoins, façon de te parler après une erreur",
    themes:["honte","culpabilite","valeur","exister"]},
   {id:"e5",n:5,title:"Te reconstruire, passer à l'action",desc:"Tu poses de quoi tenir, puis tu passes à l'action malgré le regard des autres.",
+   changes:"passage à l'action, procrastination, direction que tu prends, tenue face aux imprévus",
    themes:["effondrement","sens","reconstruction","figement"]}
 ];
 function etapeOf(themeId){return ETAPES.find(et=>et.themes.includes(themeId))||null;}
@@ -3145,6 +3150,7 @@ function etapeHeaderHtml(et){
       <div style="font-size:10px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;">Étape ${et.n} · ${et.title}</div>${pill}
     </div>
     <div style="font-size:11px;color:var(--text-faint);line-height:1.5;margin-top:3px;">${et.desc}</div>
+    ${et.changes?`<div style="font-size:11px;color:var(--accent);opacity:0.85;line-height:1.5;margin-top:5px;font-style:italic;">Peut changer au quotidien : ${et.changes}.</div>`:""}
   </div>`;
 }
 
@@ -6759,6 +6765,9 @@ function gameDeckStart(themeId, chapterId){
   gameDeckRenderPlay();
 }
 
+let gdViewMode="cards"; // "cards" | "list" — choix de vue dans chaque groupe, mémorisé sur l'appareil
+try{if(localStorage.getItem("gdViewMode")==="list")gdViewMode="list";}catch(e){}
+
 function gameDeckRenderPlay(){
   const grid=document.getElementById("home-themes-grid");
   if(!grid)return;
@@ -6772,6 +6781,10 @@ function gameDeckRenderPlay(){
     <div style="width:100%;display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;">
       <div style="font-size:0.82rem;font-weight:600;color:var(--text);">🃏 Jeu de cartes</div>
       <div style="flex:1;"></div>
+      <div id="gd-view-toggle" style="display:flex;border:1px solid var(--border-md);border-radius:20px;overflow:hidden;flex-shrink:0;">
+        <button id="gd-vt-cards" onclick="gameDeckSetView('cards')" style="padding:4px 11px;font-size:11px;font-family:inherit;border:none;cursor:pointer;background:transparent;color:var(--text-faint);">🃏 Cartes</button>
+        <button id="gd-vt-list" onclick="gameDeckSetView('list')" style="padding:4px 11px;font-size:11px;font-family:inherit;border:none;border-left:1px solid var(--border-md);cursor:pointer;background:transparent;color:var(--text-faint);">☰ Liste</button>
+      </div>
       <div id="gd-counter-badge" style="font-size:11px;color:var(--text-faint);white-space:nowrap;flex-shrink:0;">1 / ${total}</div>
     </div>
 
@@ -6780,6 +6793,7 @@ function gameDeckRenderPlay(){
       <div id="gd-bar" style="height:100%;background:var(--accent);width:0%;transition:width 0.35s ease;border-radius:2px;"></div>
     </div>
 
+    <div id="gd-cards-view" style="width:100%;display:flex;flex-direction:column;align-items:center;">
     <!-- CARTE -->
     <div id="gd-card-scene" style="width:100%;perspective:900px;margin-bottom:2rem;">
       <div id="gd-card" style="
@@ -6834,6 +6848,9 @@ function gameDeckRenderPlay(){
         <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;">C'est moi</span>
       </button>
     </div>
+
+    </div>
+    <div id="gd-list-view" style="display:none;width:100%;margin-bottom:1.5rem;"></div>
 
     <!-- DOTS mini-historique -->
     <div id="gd-dots" style="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;max-width:260px;min-height:16px;"></div>
@@ -6941,7 +6958,65 @@ function gameDeckRenderPlay(){
     });
   }
 
-  gameDeckShowCard();
+  gameDeckApplyView();
+}
+
+function gameDeckSetView(mode){
+  gdViewMode=(mode==="list")?"list":"cards";
+  try{localStorage.setItem("gdViewMode",gdViewMode);}catch(e){}
+  gameDeckApplyView();
+}
+
+function gameDeckApplyView(){
+  const cv=document.getElementById("gd-cards-view"), lv=document.getElementById("gd-list-view");
+  if(!cv||!lv)return;
+  const list=gdViewMode==="list";
+  cv.style.display=list?"none":"flex";
+  lv.style.display=list?"block":"none";
+  [["gd-vt-cards",!list],["gd-vt-list",list]].forEach(([id,on])=>{
+    const b=document.getElementById(id);
+    if(b){b.style.background=on?"rgba(200,184,154,0.18)":"transparent";b.style.color=on?"var(--accent)":"var(--text-faint)";}
+  });
+  if(list)gameDeckRenderList(); else gameDeckShowCard();
+}
+
+function gameDeckRenderList(){
+  const lv=document.getElementById("gd-list-view"); if(!lv)return;
+  const rest=gameDeckQueue.slice(gameDeckIdx);
+  if(!rest.length){gameDeckShowResults();return;}
+  const ess=buildEssentialsSet();
+  const badge=document.getElementById("gd-counter-badge");
+  if(badge)badge.textContent=`${rest.length} restante${rest.length>1?"s":""}`;
+  const bar=document.getElementById("gd-bar");
+  if(bar)bar.style.width=`${(gameDeckIdx/gameDeckQueue.length)*100}%`;
+  const picked=gameDeckSession.filter(s=>s.action==="pin").length;
+  lv.innerHTML=rest.map(d=>`<div style="display:flex;align-items:center;gap:10px;padding:11px 12px;margin-bottom:6px;border-radius:var(--radius-lg);border:1px solid ${isEssentialCard(d,ess)?"rgba(200,184,154,0.35)":"var(--border)"};background:var(--surface);">
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:0.9rem;font-weight:600;color:var(--text);line-height:1.35;">${d.text}</div>
+        <div style="font-size:0.68rem;color:var(--text-faint);margin-top:2px;">${d.cat||""}</div>
+      </div>
+      <button onclick="gameDeckListAction(${d.id},'skip')" title="Pas maintenant" style="width:36px;height:36px;border-radius:50%;border:1px solid var(--border-md);background:transparent;color:var(--text-muted);font-size:1rem;cursor:pointer;flex-shrink:0;">〜</button>
+      <button onclick="gameDeckListAction(${d.id},'pin')" title="C'est moi" style="width:36px;height:36px;border-radius:50%;border:1px solid rgba(200,184,154,0.5);background:rgba(200,184,154,0.08);color:var(--accent);font-size:1rem;cursor:pointer;flex-shrink:0;">✓</button>
+    </div>`).join("")
+    +`<button onclick="gameDeckFinishList()" style="width:100%;margin-top:8px;padding:12px;border-radius:var(--radius-lg);border:1px solid var(--accent);background:rgba(200,184,154,0.1);color:var(--accent);font-size:0.9rem;font-family:inherit;cursor:pointer;font-weight:600;">Terminer${picked?` (${picked} sélectionnée${picked>1?"s":""})`:""}</button>`;
+  gameDeckUpdateDots();
+}
+
+function gameDeckListAction(id,action){
+  const k=gameDeckQueue.findIndex((d,i)=>i>=gameDeckIdx&&d.id===id);
+  if(k<0)return;
+  const entry=gameDeckQueue[k];
+  gameDeckSession.push({id:entry.id,text:entry.text,action});
+  if(action==="skip")gameDeckSkipped.add(entry.id);
+  if(navigator.vibrate){navigator.vibrate(action==="pin"?[8,0,8]:6);}
+  gameDeckQueue.splice(k,1); gameDeckQueue.splice(gameDeckIdx,0,entry); gameDeckIdx++; // la carte traitée passe côté "jouées"
+  if(gameDeckIdx>=gameDeckQueue.length){gameDeckShowResults();return;}
+  gameDeckRenderList();
+}
+
+function gameDeckFinishList(){
+  gameDeckQueue=gameDeckQueue.slice(0,gameDeckIdx); // seules les cartes traitées comptent comme jouées
+  gameDeckShowResults();
 }
 
 function gameDeckShowCard(){
