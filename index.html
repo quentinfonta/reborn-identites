@@ -4493,13 +4493,8 @@ function renderHomeThemes(){
   // ── Le parcours en 3 gestes + prochain pas ─────────────────────────
   const _hasList=pinnedDatas.length>0;
   const _cur=_hasList?3:1; // 1 repérer · 2 garder · 3 travailler
-  const _stepPill=(n,icon,label)=>`<div style="flex:1;text-align:center;padding:9px 4px;border-radius:var(--radius);border:1px solid ${_cur===n?"var(--accent)":"var(--border)"};background:${_cur===n?"rgba(200,184,154,0.12)":"transparent"};opacity:${_cur===n?1:0.6};">
-      <div style="font-size:1.1rem;">${icon}</div>
-      <div style="font-size:0.68rem;font-weight:${_cur===n?700:500};color:${_cur===n?"var(--accent)":"var(--text-faint)"};margin-top:2px;">${n} · ${label}</div>
-    </div>`;
-  html+=`<div style="display:flex;gap:8px;margin-bottom:12px;">${_stepPill(1,"🃏","Repérer")}${_stepPill(2,"📌","Garder")}${_stepPill(3,"🧘","Travailler")}</div>
-  <div style="padding:16px;border-radius:var(--radius-lg);border:1px solid rgba(200,184,154,0.35);background:rgba(200,184,154,0.07);margin-bottom:0.6rem;">
-    <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px;">Ton prochain pas</div>
+  html+=`  <div style="padding:16px;border-radius:var(--radius-lg);border:1px solid rgba(200,184,154,0.35);background:rgba(200,184,154,0.07);margin-bottom:0.6rem;">
+    <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px;">Ton prochain pas · ${_hasList?"Travailler":"Repérer"}</div>
     <div style="font-size:0.9rem;color:var(--text);line-height:1.5;margin-bottom:12px;">${_hasList
       ?`Tu as <b>${pinnedDatas.length} identité${pinnedDatas.length>1?"s":""}</b> dans ta liste. Travaille-${pinnedDatas.length>1?"les":"la"} une par une.`
       :"Ta liste est vide. Lis des identités et garde celles qui te touchent."}</div>
@@ -4510,28 +4505,25 @@ function renderHomeThemes(){
     ${_hasList?`<button onclick="setHomeTab('game')" style="background:none;border:none;color:var(--text-faint);font-size:0.75rem;text-decoration:underline;cursor:pointer;font-family:inherit;padding:4px 0;">Repérer d'autres identités</button>`:""}
   </div>`;
 
-  // ── Tuiles stats ──────────────────────────────────────────────────
-  html+=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.8rem;">
+  // ── Où tu en es : étape en cours (sur 5) + 2 chiffres utiles ──────
+  const _states=etapeStates();
+  const _curEt=ETAPES.find(e=>_states[e.id]==="en_cours")||ETAPES[ETAPES.length-1];
+  const _posedN=ETAPES.filter(e=>_states[e.id]==="pose").length;
+  html+=`<div style="margin-bottom:10px;padding:16px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface);">
+    <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px;">Ton parcours</div>
+    <div style="font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:4px;">Étape ${_curEt.n} sur ${ETAPES.length} · ${_curEt.title}</div>
+    <div style="font-size:0.8rem;color:var(--text-muted);line-height:1.5;margin-bottom:12px;">${_curEt.desc}</div>
+    <div style="display:flex;gap:4px;">${ETAPES.map(e=>`<div style="flex:1;height:4px;border-radius:2px;background:${_states[e.id]==="pose"?"var(--accent)":_states[e.id]==="en_cours"?"rgba(200,184,154,0.45)":"var(--surface3)"};"></div>`).join("")}</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.8rem;">
     <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;text-align:center;">
       <div style="font-size:1.5rem;font-weight:700;color:var(--accent);line-height:1;">${todayCount}</div>
-      <div style="font-size:0.7rem;color:var(--text-faint);margin-top:4px;line-height:1.3;">travaillées<br>aujourd'hui</div>
+      <div style="font-size:0.7rem;color:var(--text-faint);margin-top:4px;line-height:1.3;">travaillée${todayCount>1?"s":""}<br>aujourd'hui</div>
     </div>
     <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;text-align:center;">
       <div style="font-size:1.5rem;font-weight:700;color:${totalPinned>0?"var(--accent)":"var(--text-faint)"};line-height:1;">${totalPinned}</div>
-      <div style="font-size:0.7rem;color:var(--text-faint);margin-top:4px;line-height:1.3;">épinglées<br>à travailler</div>
+      <div style="font-size:0.7rem;color:var(--text-faint);margin-top:4px;line-height:1.3;">dans ta liste<br>à travailler</div>
     </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;text-align:center;">
-      <div style="font-size:1.5rem;font-weight:700;color:var(--text-muted);line-height:1;">${pct}%</div>
-      <div style="font-size:0.7rem;color:var(--text-faint);margin-top:4px;line-height:1.3;">progression<br>globale</div>
-    </div>
-  </div>`;
-
-  // Barre de progression globale
-  html+=`<div style="margin-bottom:2rem;">
-    <div style="height:4px;background:var(--surface2);border-radius:4px;overflow:hidden;">
-      <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--accent),rgba(200,184,154,0.6));border-radius:4px;transition:width 0.6s cubic-bezier(0.22,1,0.36,1);"></div>
-    </div>
-    <div style="font-size:0.7rem;color:var(--text-faint);margin-top:5px;">${totalWorked} / ${totalData} identités travaillées</div>
   </div>`;
 
   // ── Identités épinglées à travailler ─────────────────────────────
@@ -6454,15 +6446,15 @@ function gameDeckIdsForTheme(theme, useEssentials=false){
 
 // Étape 1 : reconnexion au corps
 // ─── WORK TAB ────────────────────────────────────────────────────────────────
-let workSubTab="pinned"; // état courant sous-onglet Travailler
+let workSubTab="irt"; // état courant sous-onglet Travailler
 
 function _buildWorkPillsHtml(){
   const pills=[
-    {id:"pinned",label:"📌 Ma liste"},
     {id:"irt",label:"🧘 Séance"},
-    {id:"exercises",label:"💪 Exercices"},
+    {id:"pinned",label:"📌 Ma liste"},
     {id:"journal",label:"📓 Journal"},
     {id:"progression",label:"📊 Progression"},
+    {id:"exercises",label:"💪 Exercices"},
   ];
   return `<div id="work-pills" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);">
     ${pills.map(p=>{
@@ -6504,8 +6496,8 @@ function renderWorkInline(sub){
   _ensureWorkPills();
   // 3) Explication courte au début (fermable), juste sous les pills
   const _tips={
-    pinned:["work_pinned","<b>Ta liste, c'est ce que tu as gardé en Découvrir.</b> Choisis une identité et lance-la en séance. Une à la fois."],
-    irt:["work_irt","<b>La séance te guide pas à pas</b>, une identité à la fois. Prends-les depuis ta liste, dans l'ordre que tu veux."]
+    pinned:["work_pinned","<b>Ici, tu gères ta liste</b> : ajouter, retirer, marquer comme travaillée. Pour travailler une identité, va dans <b>Séance</b>."],
+    irt:["work_irt","<b>Choisis une identité de ta liste</b> pour lancer la séance. Elle te guide pas à pas, une identité à la fois."]
   };
   const _t=_tips[workSubTab];
   if(_t){
