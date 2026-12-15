@@ -6705,6 +6705,9 @@ function renderGameChapterSelect(themeId){
 }
 
 
+// Couleur d'intensité (utilisée par la page Séance et d'autres écrans)
+function depthColor(d){return ["","var(--l1)","var(--l2)","var(--l3)","var(--l4)","var(--l5)"][d]||"var(--text-muted)";}
+
 // ---- Doublons : une identité présente sous 2 ids n'est comptée / proposée qu'une fois ----
 function uniqCards(arr){
   const seen=new Set();
