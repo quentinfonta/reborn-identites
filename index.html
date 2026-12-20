@@ -2650,7 +2650,14 @@ const DEFAULT_DATA = [
   {id:19196,text:'Je suis minuté',cat:'Contrôle',depth:3,role:'source'},
   {id:19197,text:'Je suis enroué',cat:'Figement',depth:2,role:'source'},
   {id:19198,text:'Je suis émasculé',cat:'Humiliation',depth:4,role:'source'},
-  {id:19199,text:'Je suis court-circuité',cat:'Confusion',depth:2,role:'source'}
+  {id:19199,text:'Je suis court-circuité',cat:'Confusion',depth:2,role:'source'},
+  {id:19200,text:'Je suis occupé',cat:'Isolement',depth:2,role:'coping'},
+  {id:19201,text:'Je suis distrait',cat:'Dissociation',depth:1,role:'source'},
+  {id:19202,text:'Je suis déconcentré',cat:'Confusion',depth:1,role:'source'},
+  {id:19203,text:'Je suis tracassé',cat:'Confusion',depth:2,role:'source'},
+  {id:19204,text:'Je suis crevé',cat:'Épuisement',depth:2,role:'source'},
+  {id:19205,text:'Je suis planifié',cat:'Contrôle',depth:2,role:'coping'},
+  {id:19206,text:'Je suis organisé',cat:'Contrôle',depth:2,role:'coping'}
 ];
 const SCAN_THEMES=[
   {
@@ -2682,8 +2689,8 @@ const SCAN_THEMES=[
        ids:["figé","gelé","glacé","contracté","noué","tendu","serré","raidi","bandé","recroquevillé","voûté","affaissé","tassé","aplati","engourdi","ankylosé","prostré","engorgé","rétréci","enlisé","rétracté","rentré","reculé","emprunté","embrumé","embué","enfumé"],
        essentials:["figé","gelé","glacé","contracté","noué","tendu","serré","raidi","bandé","recroquevillé","voûté","affaissé","tassé","aplati","engourdi","ankylosé","prostré","engorgé","rétréci","enlisé","rétracté","rentré","reculé","emprunté","embrumé","embué","enfumé"]},
       {title:"Le corps qui souffre",intro:"Les blessures que le corps a portées.",
-       ids:["blessé","meurtri","endolori","courbaturé","frappé","battu","étouffé","suffoqué","comprimé","écrasé","alourdi","lesté","consumé","brûlé","épuisé","vidé","lessivé","claqué","éreinté","exténué","cisaillé","criblé","perforé","fendu","troué","percé","estropié","creusé","saoulé","compressé","dépensé","affalé","avachi","enroué","tyrannisé"],
-       essentials:["endolori","courbaturé","étouffé","suffoqué","comprimé","alourdi","lesté","consumé","brûlé","épuisé","lessivé","claqué","éreinté","exténué","cisaillé","criblé","perforé","fendu","troué","percé","estropié","creusé","saoulé","compressé","dépensé","affalé","avachi","enroué"]},
+       ids:["blessé","meurtri","endolori","courbaturé","frappé","battu","étouffé","suffoqué","comprimé","écrasé","alourdi","lesté","consumé","brûlé","épuisé","vidé","lessivé","claqué","éreinté","exténué","cisaillé","criblé","perforé","fendu","troué","percé","estropié","creusé","saoulé","compressé","dépensé","affalé","avachi","enroué","tyrannisé","crevé"],
+       essentials:["endolori","courbaturé","étouffé","suffoqué","comprimé","alourdi","lesté","consumé","brûlé","épuisé","lessivé","claqué","éreinté","exténué","cisaillé","criblé","perforé","fendu","troué","percé","estropié","creusé","saoulé","compressé","dépensé","affalé","avachi","enroué","crevé"]},
       {title:"Le corps coupé",intro:"Parfois tu t'es coupé de ton corps pour ne plus ressentir.",
        ids:["dissocié","détaché","coupé","séparé","fragmenté","morcelé","anesthésié","engourdi","endormi","assoupi","sectionné","disloqué","clivé","désarticulé","démembré"],
        essentials:["dissocié","coupé","anesthésié","engourdi","endormi","assoupi","clivé","désarticulé","démembré"]},
@@ -2706,8 +2713,8 @@ const SCAN_THEMES=[
        ids:["stoppé","arrêté","empêché","retenu","bridé","freiné","entravé","censuré","réprimé","inhibé","jugé","condamné","puni","sanctionné","ridiculisé","humilié","raté","échoué","défait","sabordé","enlisé","ensablé","remisé","loupé","abstenu","tyrannisé","émasculé"],
        essentials:["stoppé","arrêté","empêché","retenu","bridé","freiné","entravé","censuré","réprimé","inhibé","ridiculisé","défait","sabordé","enlisé","ensablé","remisé","loupé","abstenu"]},
       {title:"Ce que tu t'es dit",intro:"Tu as intégré la conviction que tu ne pouvais pas.",
-       ids:["démuni","dépourvu","démis","résigné","capitulé","abdiqué","découragé","défait","déprimé","désemparé","épuisé","reculé","différé","autosabordé","saoulé","assoiffé","affalé","avachi"],
-       essentials:["démuni","résigné","capitulé","découragé","défait","déprimé","épuisé","autosabordé","saoulé","assoiffé","affalé","avachi"]},
+       ids:["démuni","dépourvu","démis","résigné","capitulé","abdiqué","découragé","défait","déprimé","désemparé","épuisé","reculé","différé","autosabordé","saoulé","assoiffé","affalé","avachi","crevé"],
+       essentials:["démuni","résigné","capitulé","découragé","défait","déprimé","épuisé","autosabordé","saoulé","assoiffé","affalé","avachi","crevé"]},
       {title:"L'élan retrouvé",intro:"L'élan est en toi. Il attendait juste d'être libéré.",
        ids:["libéré","débloqué","délivré","affranchi","propulsé","lancé","galvanisé","dynamisé","électrisé","animé","motivé","enthousiasmé","décidé","déterminé","acharné","engagé","voué","investi","habité","porté","appelé","forgé","trempé","aiguisé","rodé"],
        essentials:["libéré","lancé","décidé","motivé","animé","engagé"]}
@@ -2739,17 +2746,17 @@ const SCAN_THEMES=[
     desc:"Sortir du contrôle et s'ouvrir à la vie",
     chapters:[
       {title:"Ce qui t'empêche",intro:"Quelque chose t'empêche de lâcher — une peur profonde que tout s'effondre si tu le fais.",
-       ids:["blindé","enkysté","durci","congelé","cristallisé","retenu","contrôlé","surveillé","cadenassé","verrouillé","barricadé","mentalisé","intellectualisé","réfugié","minuté"],
-       essentials:["enkysté","durci","congelé","cristallisé","retenu","contrôlé","surveillé","barricadé","mentalisé","intellectualisé","réfugié","minuté"]},
+       ids:["blindé","enkysté","durci","congelé","cristallisé","retenu","contrôlé","surveillé","cadenassé","verrouillé","barricadé","mentalisé","intellectualisé","réfugié","minuté","organisé","planifié"],
+       essentials:["enkysté","durci","congelé","cristallisé","retenu","contrôlé","surveillé","barricadé","mentalisé","intellectualisé","réfugié","minuté","organisé","planifié"]},
       {title:"Le contrôle dans le corps",intro:"Contrôler coûte physiquement très cher.",
-       ids:["tendu","contracté","raidi","noué","serré","bandé","bloqué","vissé","rivé","alourdi","lesté","écrasé","épuisé","drainé","rétracté","ossifié","encapsulé","calfeutré","ravalé","bouché","accroché","dépensé","affalé","avachi","court-circuité","tyrannisé"],
-       essentials:["tendu","contracté","raidi","noué","serré","bandé","bloqué","vissé","rivé","alourdi","lesté","épuisé","drainé","rétracté","ossifié","encapsulé","calfeutré","ravalé","bouché","accroché","dépensé","affalé","avachi","court-circuité"]},
+       ids:["tendu","contracté","raidi","noué","serré","bandé","bloqué","vissé","rivé","alourdi","lesté","écrasé","épuisé","drainé","rétracté","ossifié","encapsulé","calfeutré","ravalé","bouché","accroché","dépensé","affalé","avachi","court-circuité","tyrannisé","crevé"],
+       essentials:["tendu","contracté","raidi","noué","serré","bandé","bloqué","vissé","rivé","alourdi","lesté","épuisé","drainé","rétracté","ossifié","encapsulé","calfeutré","ravalé","bouché","accroché","dépensé","affalé","avachi","court-circuité","crevé"]},
       {title:"Pourquoi tu contrôles",intro:"Contrôler c'est une façon de te protéger de ce que tu as vécu.",
        ids:["trahi","abandonné","menacé","insécurisé","alarmé","apeuré","hanté","taraudé","angoissé","inquiété","terrorisé","traumatisé","blessé","meurtri","terrifié","divorcé"],
        essentials:["trahi","abandonné","menacé","insécurisé","alarmé","apeuré","hanté","taraudé","angoissé","inquiété","terrorisé","traumatisé","terrifié","divorcé"]},
       {title:"Ce que le contrôle a créé",intro:"À force de tout vouloir maîtriser, tu t'es enfermé.",
-       ids:["contrôlé","surveillé","épié","cadenassé","fermé","retranché","blindé","cuirassé","muselé","encagé","enchaîné","emprisonné","corsété","assigné","consigné","rétréci","maîtrisé","mentalisé","intellectualisé","interrogé","enroué","minuté"],
-       essentials:["contrôlé","surveillé","épié","fermé","retranché","muselé","encagé","enchaîné","emprisonné","corsété","assigné","consigné","rétréci","maîtrisé","mentalisé","intellectualisé","interrogé","enroué","minuté"]},
+       ids:["contrôlé","surveillé","épié","cadenassé","fermé","retranché","blindé","cuirassé","muselé","encagé","enchaîné","emprisonné","corsété","assigné","consigné","rétréci","maîtrisé","mentalisé","intellectualisé","interrogé","enroué","minuté","organisé","planifié"],
+       essentials:["contrôlé","surveillé","épié","fermé","retranché","muselé","encagé","enchaîné","emprisonné","corsété","assigné","consigné","rétréci","maîtrisé","mentalisé","intellectualisé","interrogé","enroué","minuté","organisé","planifié"]},
       {title:"La liberté de lâcher",intro:"Lâcher prise c'est faire confiance à la vie.",
        ids:["relâché","détendu","décrispé","desserré","allégé","soulagé","dégagé","ouvert","dilaté","déployé","libéré","affranchi","délivré","délié","décroché","apaisé","calmé","rassuré","sécurisé","ancré","centré","stabilisé","attendri","radouci","réassuré"],
        essentials:["relâché","allégé","soulagé","libéré","apaisé","ancré","attendri","radouci"]}
@@ -2793,8 +2800,8 @@ const SCAN_THEMES=[
        ids:["rabaissé","dévalorisé","méprisé","minimisé","sous-estimé","humilié","avili","souillé","sali","taché","déprécié","tyrannisé","émasculé"],
        essentials:["dévalorisé","méprisé","minimisé","sous-estimé","sali","déprécié","émasculé"]},
       {title:"Ce que tu t'es dit",intro:"Les programmes installés pour survivre au manque d'amour.",
-       ids:["conditionné","blindé","cadenassé","fermé","retranché","muselé","contrôlé","autocensuré","refoulé","réprimé","inhibé","maîtrisé","mentalisé","intellectualisé","conseillé","enroué","minuté"],
-       essentials:["conditionné","fermé","retranché","muselé","contrôlé","autocensuré","refoulé","réprimé","inhibé","maîtrisé","mentalisé","intellectualisé","conseillé","enroué","minuté"]},
+       ids:["conditionné","blindé","cadenassé","fermé","retranché","muselé","contrôlé","autocensuré","refoulé","réprimé","inhibé","maîtrisé","mentalisé","intellectualisé","conseillé","enroué","minuté","organisé","planifié"],
+       essentials:["conditionné","fermé","retranché","muselé","contrôlé","autocensuré","refoulé","réprimé","inhibé","maîtrisé","mentalisé","intellectualisé","conseillé","enroué","minuté","organisé","planifié"]},
       {title:"L'amour retrouvé",intro:"L'amour n'est pas quelque chose à mériter. Il est ton droit naturel.",
        ids:["aimé","choisi","désiré","préféré","chéri","adoré","séduit","conquis","étreint","enlacé","bercé","câliné","protégé","gardé","soutenu","accompagné","comblé","nourri","rassasié","rempli","régalé","sécurisé","réassuré"],
        essentials:["aimé","choisi","chéri","protégé","comblé","nourri","réassuré"]}
@@ -2835,8 +2842,8 @@ const SCAN_THEMES=[
        ids:["trahi","trompé","dupé","floué","berné","leurré","manipulé","abusé","exploité","utilisé","sacrifié","doublé","calomnié","diffamé","dénigré","poignardé","enfoncé","sollicité","demandé","amadoué","apprivoisé"],
        essentials:["trahi","trompé","manipulé","abusé","exploité","utilisé","dénigré","poignardé","enfoncé","sollicité","demandé","amadoué","apprivoisé"]},
       {title:"Ce que tu as installé",intro:"Pour te protéger, tu as mis en place des mécanismes de défense.",
-       ids:["contrôlé","surveillé","épié","retranché","cadenassé","fermé","distant","retiré","distancié","réservé","interrogé","minuté"],
-       essentials:["contrôlé","surveillé","épié","retranché","fermé","retiré","interrogé","minuté"]},
+       ids:["contrôlé","surveillé","épié","retranché","cadenassé","fermé","distant","retiré","distancié","réservé","interrogé","minuté","organisé","planifié"],
+       essentials:["contrôlé","surveillé","épié","retranché","fermé","retiré","interrogé","minuté","organisé","planifié"]},
       {title:"La confiance retrouvée",intro:"La confiance n'est pas de la naïveté. C'est de la force.",
        ids:["rassuré","sécurisé","protégé","garanti","soutenu","accompagné","guidé","réconforté","apaisé","réconcilié","détrompé","éclairé","attendri","radouci","réassuré"],
        essentials:["rassuré","sécurisé","soutenu","réconforté","apaisé","attendri","radouci","réassuré"]}
@@ -2856,8 +2863,8 @@ const SCAN_THEMES=[
        ids:["trahi","trompé","dupé","floué","berné","leurré","manipulé","abusé","exploité","utilisé","sacrifié","doublé","calomnié","diffamé","dénigré","déçu","désabusé","désenchanté","consterné","atterré","navré","sollicité","demandé","amadoué","apprivoisé"],
        essentials:["trahi","trompé","manipulé","abusé","exploité","utilisé","dénigré","déçu","consterné","atterré","navré","sollicité","demandé","amadoué","apprivoisé"]},
       {title:"Ce que tu as installé",intro:"Pour ne plus souffrir, tu t'es fermé.",
-       ids:["distant","retiré","distancié","réservé","blindé","cadenassé","fermé","retranché","surveillé","contrôlé","épié","interrogé","minuté"],
-       essentials:["retiré","fermé","retranché","surveillé","contrôlé","épié","interrogé","minuté"]},
+       ids:["distant","retiré","distancié","réservé","blindé","cadenassé","fermé","retranché","surveillé","contrôlé","épié","interrogé","minuté","organisé","planifié"],
+       essentials:["retiré","fermé","retranché","surveillé","contrôlé","épié","interrogé","minuté","organisé","planifié"]},
       {title:"La paix retrouvée",intro:"La confiance retrouvée est plus forte que la trahison subie.",
        ids:["réconcilié","rassuré","réconforté","apaisé","calmé","soulagé","détrompé","éclairé","pardonné","affranchi","libéré","ouvert","déployé","soutenu","accompagné","attendri","radouci","réassuré"],
        essentials:["réconcilié","pardonné","apaisé","soulagé","libéré","attendri","radouci"]}
@@ -2919,8 +2926,8 @@ const SCAN_THEMES=[
        ids:["humilié","rabaissé","trahi","abandonné","rejeté","ignoré","méprisé","violé","profané","outragé","bafoué","fustigé","flagellé","mutilé","poignardé","vandalisé","cisaillé","criblé","tyrannisé","émasculé"],
        essentials:["trahi","abandonné","rejeté","ignoré","méprisé","violé","profané","outragé","fustigé","flagellé","mutilé","poignardé","vandalisé","cisaillé","criblé"]},
       {title:"Ce que tu as porté",intro:"La blessure non traitée devient un poids qu'on porte partout.",
-       ids:["meurtri","traumatisé","hanté","taraudé","rongé","miné","sapé","usé","abîmé","détérioré","dégradé","épuisé","vidé","éteint","estropié","creusé","criblé","saoulé","assombri","obscurci","affalé","avachi"],
-       essentials:["traumatisé","hanté","taraudé","usé","abîmé","épuisé","éteint","estropié","creusé","criblé","saoulé","assombri","obscurci","affalé","avachi"]},
+       ids:["meurtri","traumatisé","hanté","taraudé","rongé","miné","sapé","usé","abîmé","détérioré","dégradé","épuisé","vidé","éteint","estropié","creusé","criblé","saoulé","assombri","obscurci","affalé","avachi","crevé"],
+       essentials:["traumatisé","hanté","taraudé","usé","abîmé","épuisé","éteint","estropié","creusé","criblé","saoulé","assombri","obscurci","affalé","avachi","crevé"]},
       {title:"La cicatrice",intro:"Une cicatrice n'est pas une faiblesse. C'est la preuve que tu as survécu.",
        ids:["guéri","cicatrisé","réparé","restauré","ressuscité","ressourcé","renouvelé","régénéré","reconstruit","relevé","redressé","revitalisé","rechargé","reposé","soulagé","libéré"],
        essentials:["guéri","cicatrisé","soulagé","relevé","libéré"]}
@@ -2934,11 +2941,11 @@ const SCAN_THEMES=[
        ids:["anesthésié","dissocié","engourdi","absent","neutralisé","désactivé","enkysté","congelé","résigné","capitulé","abdiqué"],
        essentials:["anesthésié","dissocié","engourdi","désactivé","enkysté","congelé","résigné","capitulé"]},
       {title:"Le corps épuisé",intro:"L'épuisement a un visage physique très concret.",
-       ids:["épuisé","vidé","éteint","drainé","lessivé","claqué","éreinté","exténué","prostré","effondré","affaissé","engourdi","ankylosé","essoré","liquéfié","exproprié","extrait","sucé","pressé","desséché","bouffé","gavé","mâché","dépensé","assombri","obscurci","affalé","avachi","minuté"],
-       essentials:["épuisé","éteint","drainé","lessivé","claqué","éreinté","exténué","prostré","affaissé","engourdi","ankylosé","essoré","liquéfié","exproprié","extrait","sucé","pressé","desséché","bouffé","gavé","mâché","dépensé","assombri","obscurci","affalé","avachi","minuté"]},
+       ids:["épuisé","vidé","éteint","drainé","lessivé","claqué","éreinté","exténué","prostré","effondré","affaissé","engourdi","ankylosé","essoré","liquéfié","exproprié","extrait","sucé","pressé","desséché","bouffé","gavé","mâché","dépensé","assombri","obscurci","affalé","avachi","minuté","crevé","organisé","planifié"],
+       essentials:["épuisé","éteint","drainé","lessivé","claqué","éreinté","exténué","prostré","affaissé","engourdi","ankylosé","essoré","liquéfié","exproprié","extrait","sucé","pressé","desséché","bouffé","gavé","mâché","dépensé","assombri","obscurci","affalé","avachi","minuté","crevé","organisé","planifié"]},
       {title:"Ce qui t'a épuisé",intro:"L'épuisement ne vient pas de nulle part.",
-       ids:["surchargé","débordé","dépassé","submergé","écrasé","accablé","rongé","miné","sapé","usé","abîmé","sacrifié","exploité","utilisé","essoré","exproprié","extrait","pressé","bouffé","rageur","sollicité","encombré","gavé","mâché","demandé","affalé","avachi","minuté","tyrannisé"],
-       essentials:["surchargé","débordé","dépassé","submergé","accablé","usé","abîmé","exploité","utilisé","essoré","exproprié","extrait","pressé","bouffé","rageur","sollicité","encombré","gavé","mâché","demandé","minuté"]},
+       ids:["surchargé","débordé","dépassé","submergé","écrasé","accablé","rongé","miné","sapé","usé","abîmé","sacrifié","exploité","utilisé","essoré","exproprié","extrait","pressé","bouffé","rageur","sollicité","encombré","gavé","mâché","demandé","affalé","avachi","minuté","tyrannisé","occupé","organisé","planifié"],
+       essentials:["surchargé","débordé","dépassé","submergé","accablé","usé","abîmé","exploité","utilisé","essoré","exproprié","extrait","pressé","bouffé","rageur","sollicité","encombré","gavé","mâché","demandé","minuté","occupé","organisé","planifié"]},
       {title:"Ce que l'épuisement a créé",intro:"Un corps épuisé finit par couper le contact avec tout.",
        ids:["dissocié","détaché","coupé","anesthésié","absent","résigné","capitulé","abdiqué","désengagé","déprimé","désemparé","liquéfié","desséché","essoré"],
        essentials:["dissocié","coupé","anesthésié","résigné","capitulé","désengagé","déprimé","liquéfié","desséché","essoré"]},
@@ -2961,8 +2968,8 @@ const SCAN_THEMES=[
        ids:["trahi","abandonné","défait","vaincu","submergé","noyé","englouti","avalé","assommé","foudroyé","terrassé","sabordé","dynamité","explosé","implosé","décimé","rasé","exterminé","déchaîné","rageur","gavé"],
        essentials:["trahi","abandonné","défait","submergé","noyé","englouti","avalé","assommé","foudroyé","terrassé","sabordé","dynamité","explosé","implosé","décimé","rasé","exterminé","déchaîné","rageur","gavé"]},
       {title:"Dans le chaos",intro:"L effondrement crée un chaos qu'on ne sait pas comment traverser.",
-       ids:["perdu","égaré","déboussolé","désorienté","confus","dispersé","éparpillé","résigné","capitulé","désespéré","déprimé","épuisé","dissipé","sombré","coulé","saboté","rechuté","retombé","déchaîné","rageur","bouffé","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé","affalé","avachi"],
-       essentials:["perdu","égaré","déboussolé","désorienté","dispersé","éparpillé","résigné","capitulé","désespéré","déprimé","épuisé","sombré","coulé","saboté","rechuté","retombé","déchaîné","rageur","bouffé","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé","affalé","avachi"]},
+       ids:["perdu","égaré","déboussolé","désorienté","confus","dispersé","éparpillé","résigné","capitulé","désespéré","déprimé","épuisé","dissipé","sombré","coulé","saboté","rechuté","retombé","déchaîné","rageur","bouffé","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé","affalé","avachi","crevé","distrait","déconcentré"],
+       essentials:["perdu","égaré","déboussolé","désorienté","dispersé","éparpillé","résigné","capitulé","désespéré","déprimé","épuisé","sombré","coulé","saboté","rechuté","retombé","déchaîné","rageur","bouffé","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé","affalé","avachi","crevé","distrait","déconcentré"]},
       {title:"Se relever",intro:"On ne revient pas de l'effondrement comme avant. On revient plus solide.",
        ids:["reconstruit","relevé","redressé","ressuscité","restauré","régénéré","renouvelé","ressourcé","rechargé","revitalisé","forgé","trempé","aiguisé","rodé","libéré","affranchi"],
        essentials:["relevé","reconstruit","restauré","libéré","forgé","trempé"]}
@@ -2979,8 +2986,8 @@ const SCAN_THEMES=[
        ids:["figé","bloqué","coincé","paralysé","rivé","collé","scotché","vissé","ligoté","entravé","enchaîné","attaché","emprisonné","encagé","comprimé","étouffé","bouché","accroché","court-circuité","enroué"],
        essentials:["figé","bloqué","coincé","paralysé","rivé","collé","scotché","vissé","ligoté","entravé","enchaîné","emprisonné","encagé","comprimé","étouffé","bouché","accroché","court-circuité","enroué"]},
       {title:"Ce qu'on t'a imposé",intro:"Des personnes ou des systèmes ont pris le contrôle sur toi.",
-       ids:["contrôlé","dirigé","gouverné","dominé","opprimé","soumis","asservi","subjugué","domestiqué","dressé","formaté","normé","codifié","embrigadé","manipulé","instrumentalisé","enfiévré","emballé","assigné","consigné","incarcéré","paramétré","maîtrisé","conseillé","amadoué","apprivoisé","minuté","tyrannisé"],
-       essentials:["contrôlé","dominé","opprimé","domestiqué","dressé","formaté","normé","embrigadé","manipulé","assigné","consigné","incarcéré","paramétré","maîtrisé","conseillé","amadoué","apprivoisé","minuté","tyrannisé"]},
+       ids:["contrôlé","dirigé","gouverné","dominé","opprimé","soumis","asservi","subjugué","domestiqué","dressé","formaté","normé","codifié","embrigadé","manipulé","instrumentalisé","enfiévré","emballé","assigné","consigné","incarcéré","paramétré","maîtrisé","conseillé","amadoué","apprivoisé","minuté","tyrannisé","organisé","planifié"],
+       essentials:["contrôlé","dominé","opprimé","domestiqué","dressé","formaté","normé","embrigadé","manipulé","assigné","consigné","incarcéré","paramétré","maîtrisé","conseillé","amadoué","apprivoisé","minuté","tyrannisé","organisé","planifié"]},
       {title:"Ce que tu t'es interdit",intro:"Tu as intégré les interdits jusqu'à les appliquer toi-même.",
        ids:["censuré","autocensuré","réprimé","inhibé","muselé","bâillonné","refoulé","retenu","bridé","freiné","endigué","jugulé","empêché","corsété","cadenassé","fermé","verrouillé","prohibé","proscrit","rétracté","rétréci","calfeutré","abstenu","enroué"],
        essentials:["censuré","autocensuré","réprimé","inhibé","muselé","bâillonné","refoulé","retenu","bridé","freiné","empêché","corsété","fermé","rétracté","rétréci","calfeutré","abstenu","enroué"]},
@@ -3045,8 +3052,8 @@ const SCAN_THEMES=[
        ids:["traumatisé","choqué","sidéré","sonné","assommé","foudroyé","terrassé","blessé","violé","profané","outragé","envahi","submergé","noyé","englouti","clivé","désarticulé","démembré","interloqué"],
        essentials:["traumatisé","choqué","sidéré","sonné","assommé","foudroyé","terrassé","violé","profané","outragé","envahi","submergé","noyé","englouti","clivé","désarticulé","démembré","interloqué"]},
       {title:"Ce que la dissociation a créé",intro:"Coupé de toi, tu as perdu accès à une partie de ta vie.",
-       ids:["perdu","égaré","confus","déboussolé","désorienté","éparpillé","dispersé","absent","vidé","éteint","anesthésié","neutralisé","désactivé","dérivé","désaligné","errant","dévié","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé","affalé","avachi"],
-       essentials:["perdu","égaré","déboussolé","désorienté","éparpillé","dispersé","éteint","anesthésié","désactivé","dérivé","désaligné","errant","dévié","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé"]},
+       ids:["perdu","égaré","confus","déboussolé","désorienté","éparpillé","dispersé","absent","vidé","éteint","anesthésié","neutralisé","désactivé","dérivé","désaligné","errant","dévié","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé","affalé","avachi","distrait","déconcentré"],
+       essentials:["perdu","égaré","déboussolé","désorienté","éparpillé","dispersé","éteint","anesthésié","désactivé","dérivé","désaligné","errant","dévié","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé","distrait","déconcentré"]},
       {title:"Revenir à soi",intro:"Revenir dans son corps est le premier acte du travail.",
        ids:["reconnecté","revitalisé","rechargé","ancré","enraciné","centré","stabilisé","réchauffé","régénéré","ressuscité","restauré","ressourcé","reposé","libéré","déployé","ouvert"],
        essentials:["reconnecté","ancré","centré","réchauffé","libéré"]}
@@ -3060,14 +3067,14 @@ const SCAN_THEMES=[
        ids:["anesthésié","dissocié","engourdi","résigné","capitulé","abdiqué","enkysté","congelé","désespéré","blindé","barricadé"],
        essentials:["anesthésié","dissocié","engourdi","résigné","capitulé","enkysté","congelé","désespéré","barricadé"]},
       {title:"Le vide dans le corps",intro:"La perte de sens laisse un vide physique.",
-       ids:["vidé","éteint","engourdi","prostré","affaissé","effondré","épuisé","lessivé","claqué","déprimé","dévié","dérivé","errant","affalé","avachi"],
-       essentials:["éteint","engourdi","prostré","affaissé","épuisé","lessivé","claqué","déprimé","dévié","dérivé","errant","affalé","avachi"]},
+       ids:["vidé","éteint","engourdi","prostré","affaissé","effondré","épuisé","lessivé","claqué","déprimé","dévié","dérivé","errant","affalé","avachi","crevé"],
+       essentials:["éteint","engourdi","prostré","affaissé","épuisé","lessivé","claqué","déprimé","dévié","dérivé","errant","affalé","avachi","crevé"]},
       {title:"Ce que tu as traversé",intro:"Des événements ont vidé ton existence de sens.",
-       ids:["perdu","égaré","déboussolé","désorienté","confus","dispersé","éparpillé","désengagé","dépris","distancié","retiré","résigné","capitulé","abdiqué","désimpliqué","sombré","coulé","errant","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé"],
-       essentials:["perdu","égaré","déboussolé","désorienté","dispersé","éparpillé","désengagé","retiré","résigné","capitulé","sombré","coulé","errant","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé"]},
+       ids:["perdu","égaré","déboussolé","désorienté","confus","dispersé","éparpillé","désengagé","dépris","distancié","retiré","résigné","capitulé","abdiqué","désimpliqué","sombré","coulé","errant","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé","distrait","déconcentré"],
+       essentials:["perdu","égaré","déboussolé","désorienté","dispersé","éparpillé","désengagé","retiré","résigné","capitulé","sombré","coulé","errant","découpé","confondu","paumé","fini","terminé","diversifié","mélangé","aveuglé","distrait","déconcentré"]},
       {title:"Ce que ça a produit",intro:"Sans sens, tu t'es mis à douter de tout.",
-       ids:["ébranlé","vacillé","hésité","tergiversé","découragé","démotivé","défait","anéanti","dévasté","perturbé","déconcerté","troublé","désaligné","dévié","errant","questionné","interloqué"],
-       essentials:["découragé","démotivé","défait","perturbé","déconcerté","troublé","désaligné","dévié","errant","questionné","interloqué"]},
+       ids:["ébranlé","vacillé","hésité","tergiversé","découragé","démotivé","défait","anéanti","dévasté","perturbé","déconcerté","troublé","désaligné","dévié","errant","questionné","interloqué","tracassé"],
+       essentials:["découragé","démotivé","défait","perturbé","déconcerté","troublé","désaligné","dévié","errant","questionné","interloqué","tracassé"]},
       {title:"Le sens retrouvé",intro:"Le sens n'est pas à trouver. Il est à retrouver en toi.",
        ids:["engagé","déterminé","voué","consacré","habité","animé","porté","appelé","destiné","envoyé","investi","motivé","enthousiasmé","décidé","acharné","éveillé","accompli","réussi","grandi","mûri","fondé","né"],
        essentials:["engagé","habité","animé","appelé","décidé","motivé"]}
@@ -3084,8 +3091,8 @@ const SCAN_THEMES=[
        ids:["formaté","normé","codifié","standardisé","domestiqué","dressé","façonné","lissé","poli","taillé","corsé","rigidifié","paramétré","nivélé","incorporé","amadoué","apprivoisé"],
        essentials:["formaté","normé","domestiqué","dressé","corsé","rigidifié","paramétré","nivélé","incorporé","amadoué","apprivoisé"]},
       {title:"Ce qu'on t'a programmé",intro:"Famille, société, école — des voix qui ont remplacé la tienne.",
-       ids:["conditionné","endoctriné","embrigadé","enrégimenté","assimilé","colonisé","asservi","subjugué","possédé","instrumentalisé","manipulé","dirigé","gouverné","contrôlé","surveillé","programmé","paramétré","nivélé","incorporé","conseillé","amadoué","apprivoisé","minuté"],
-       essentials:["conditionné","endoctriné","embrigadé","manipulé","contrôlé","surveillé","programmé","paramétré","nivélé","incorporé","conseillé","amadoué","apprivoisé","minuté"]},
+       ids:["conditionné","endoctriné","embrigadé","enrégimenté","assimilé","colonisé","asservi","subjugué","possédé","instrumentalisé","manipulé","dirigé","gouverné","contrôlé","surveillé","programmé","paramétré","nivélé","incorporé","conseillé","amadoué","apprivoisé","minuté","organisé","planifié"],
+       essentials:["conditionné","endoctriné","embrigadé","manipulé","contrôlé","surveillé","programmé","paramétré","nivélé","incorporé","conseillé","amadoué","apprivoisé","minuté","organisé","planifié"]},
       {title:"Ce que ça a créé en toi",intro:"Tu t'es mis à penser, ressentir et agir selon leurs règles.",
        ids:["censuré","autocensuré","réprimé","inhibé","refoulé","retenu","bridé","muselé","bâillonné","prohibé","proscrit","normé","codifié","étiqueté","catalogué","réduit","paramétré","nivélé","enroué"],
        essentials:["censuré","autocensuré","réprimé","inhibé","refoulé","retenu","bridé","muselé","bâillonné","normé","réduit","paramétré","nivélé","enroué"]},
@@ -6573,6 +6580,7 @@ function renderGameThemeSelect(){
   }
 
   let html=`<div style="max-width:540px;width:100%;margin:0 auto;">`;
+  html+=probCardHtml();
   html+=tipHtml("game","<b>Ici, tu repères.</b> Choisis un thème, lis les identités une à une. Si ça te touche : « C'est moi ». Sinon : « Pas maintenant ». Tu ne travailles rien ici, tu choisis ce que tu travailleras ensuite.<br>Avance dans l'ordre des étapes, de 1 à 5.");
 
   // ── Section Essentiels ──────────────────────────────────
@@ -6699,6 +6707,151 @@ function renderGameChapterSelect(themeId){
 
 // Couleur d'intensité (utilisée par la page Séance et d'autres écrans)
 function depthColor(d){return ["","var(--l1)","var(--l2)","var(--l3)","var(--l4)","var(--l5)"][d]||"var(--text-muted)";}
+
+
+// ================== "Décris ton problème" → identités à travailler ==================
+// Recherche par mots-clés (tolère les fautes de frappe) + 2 questions de précision. Ce n'est pas de la compréhension fine :
+// les profils ci-dessous relient des formulations courantes à des identités du dictionnaire.
+// c = contexte (T travail, C couple/femmes, F famille, G amis/groupe, S soi) · e = émotion (P peur, H honte, R colère, T tristesse, F fatigue, V vide)
+const PROB_PROFILES=[{"k": "procrastination", "l": "Tu repousses, tu n'arrives pas à passer à l'action", "kw": "procrastin|repouss|remets|remet |reporte|flemme|passer a l action|n avance pas|avance pas|motivation|paralys|pas le courage|demarrer|je n y arrive pas|j y arrive pas", "c": "TS", "e": "PFV", "w": ["figé", "paralysé", "bloqué", "freiné", "retenu", "découragé", "vidé", "démotivé", "écrasé", "gelé", "immobilisé", "enlisé", "lessivé", "culpabilisé", "dépassé"]}, {"k": "jugement", "l": "Tu as peur du regard et du jugement des autres", "kw": "jugement|juge|regard|ridicule|moquer|me moque|critique|critiqu|ce qu on pense|ce que les autres pensent|opinion des autres|que vont penser", "c": "GT", "e": "PH", "w": ["jugé", "observé", "exposé", "ridiculisé", "humilié", "rabaissé", "moqué", "démasqué", "gêné", "intimidé", "critiqué", "dévalorisé", "méprisé"]}, {"k": "social", "l": "Tu es mal à l'aise avec les gens", "kw": "timide|intimid|parler en public|prise de parole|en groupe|mal a l aise|ma voix|soiree|reunion|aller vers les gens|anxiete sociale", "c": "G", "e": "PH", "w": ["intimidé", "effacé", "muselé", "bridé", "retiré", "figé", "gêné", "crispé", "bloqué", "inhibé", "étouffé"]}, {"k": "deranger", "l": "Tu as peur de déranger ou de prendre trop de place", "kw": "deranger|embeter|gener|trop de place|prendre de la place|prendre ma place|importun|etre un poids", "c": "GF", "e": "PH", "w": ["gêné", "effacé", "dérangé", "oublié", "minimisé", "étouffé", "écarté"]}, {"k": "imposteur", "l": "Tu te sens illégitime, comme un imposteur", "kw": "imposteur|legitime|legitimite|pas a ma place|usurp|pas capable|pas a la hauteur", "c": "T", "e": "PH", "w": ["démasqué", "dévalorisé", "comparé", "jugé", "effacé"]}, {"k": "perfection", "l": "Tu veux que ce soit parfait, tu as peur d'échouer", "kw": "perfection|echec|echouer|rater|rate|erreur|faire une faute|pas assez bon|pas a la hauteur|peur de me tromper|me tromper", "c": "TS", "e": "PH", "w": ["jugé", "raté", "puni", "exigé", "écrasé", "dévalorisé", "comparé", "pressé", "tendu", "critiqué"]}, {"k": "autres_avant", "l": "Tu passes les autres avant toi", "kw": "autres avant moi|dire non|dis pas non|dis jamais non|decevoir|plaire|contenter|me sacrifi|m oublie|pour les autres|rendre service", "c": "GCF", "e": "HF", "w": ["sacrifié", "effacé", "oublié", "utilisé", "chargé", "épuisé", "sollicité", "accaparé", "exploité", "négligé"]}, {"k": "culpabilite", "l": "Tu te sens coupable ou responsable de tout", "kw": "coupable|culpabil|ma faute|responsable de tout|reproche|me reproche", "c": "FS", "e": "HT", "w": ["accusé", "jugé", "puni", "chargé", "écrasé", "rongé", "blâmé", "condamné", "culpabilisé"]}, {"k": "parents", "l": "Tu as du mal avec l'autorité, les parents ou le contrôle", "kw": "mere|pere|parents|maman|papa|autorite|patron|chef|manipul|emprise|famille|ma mere|mon pere", "c": "F", "e": "RP", "w": ["contrôlé", "dominé", "étouffé", "manipulé", "réprimé", "soumis", "dirigé", "commandé", "culpabilisé"]}, {"k": "abandon", "l": "Tu as peur d'être rejeté ou abandonné", "kw": "abandon|rejet|rejete|laisse tomber|personne ne m aime|delaisse|quitt|peur d etre seul|on me laisse", "c": "CF", "e": "PT", "w": ["abandonné", "rejeté", "délaissé", "oublié", "ignoré", "écarté", "quitté", "négligé", "exclu", "laissé"]}, {"k": "solitude", "l": "Tu te sens seul ou isolé", "kw": "solitude|seul|isole|isolement|incompris|personne ne comprend|sans amis|pas d amis|coupe des autres", "c": "GS", "e": "TV", "w": ["isolé", "seul", "incompris", "coupé", "écarté", "exclu", "invisible"]}, {"k": "trahison", "l": "Tu as du mal à faire confiance", "kw": "confiance|trahi|trahison|mensonge|menti|decu|deception|mefian", "c": "CG", "e": "RT", "w": ["trahi", "trompé", "déçu", "manipulé", "abusé", "blessé", "piégé", "utilisé"]}, {"k": "femmes", "l": "Tu es déstabilisé ou bloqué avec les femmes, en séduction", "kw": "femme|femmes|fille|filles|seduc|drague|draguer|intimite|sexualite|amoureux|relation amoureuse|beaute feminine|attir", "c": "C", "e": "PH", "w": ["intimidé", "déstabilisé", "troublé", "bloqué", "gêné", "inhibé", "effacé", "figé", "tétanisé", "refoulé"]}, {"k": "colere", "l": "Tu retiens ta colère ou tu exploses", "kw": "colere|enerv|rage|furieux|craque|explos|frustr|agress|irrit", "c": "SG", "e": "R", "w": ["retenu", "réprimé", "frustré", "irrité", "enragé", "contenu", "tendu", "étouffé", "crispé"]}, {"k": "fatigue", "l": "Tu es épuisé, vidé", "kw": "fatigu|epuis|burn|crev|vide|plus d energie|a bout|lessive", "c": "TS", "e": "F", "w": ["épuisé", "vidé", "lessivé", "usé", "saturé", "fatigué", "claqué", "essoufflé", "crevé"]}, {"k": "occupe", "l": "Tu es toujours occupé, débordé", "kw": "occup|deborde|surcharg|pas le temps|trop de choses|trop a faire|agenda|enchain|bosse tout le temps|submerge|trop de boulot", "c": "T", "e": "FP", "w": ["occupé", "débordé", "surchargé", "submergé", "saturé", "dépassé", "sollicité", "pressé", "minuté", "enchaîné", "éparpillé"]}, {"k": "perdu", "l": "Tu es perdu, tu ne sais plus où tu vas", "kw": "perdu|ne sais plus|sens de ma vie|quelle direction|quoi faire de ma vie|vide existentiel|qui je suis|egare|confus|paume", "c": "TS", "e": "PV", "w": ["perdu", "égaré", "désorienté", "paumé", "déboussolé", "éparpillé", "effacé"]}, {"k": "valeur", "l": "Tu doutes de ta valeur, tu manques de confiance en toi", "kw": "confiance en moi|confiance en soi|ma valeur|nul|inutile|pas assez|minable|je ne vaux rien|vaux rien", "c": "S", "e": "HT", "w": ["dévalorisé", "rabaissé", "effacé", "écrasé", "méprisé", "jugé", "comparé", "négligé", "humilié"]}, {"k": "place", "l": "Tu n'oses pas prendre ta place, tu restes invisible", "kw": "invisible|exister|discret|m affirmer|affirmation|n ose pas|oser|me montrer|visibilit|ma place", "c": "GT", "e": "PH", "w": ["effacé", "invisible", "ignoré", "éclipsé", "minimisé", "étouffé", "bridé", "muselé"]}, {"k": "business", "l": "Tu n'arrives pas à te lancer, vendre, entreprendre", "kw": "business|entrepren|vendre|vente|argent|clients|me lancer|mon projet|ma boite|prospect", "c": "T", "e": "P", "w": ["freiné", "bridé", "retenu", "jugé", "bloqué", "figé", "empêché", "intimidé"]}, {"k": "perte", "l": "Tu traverses une perte ou une rupture", "kw": "deuil|rupture|separation|decede|perte d|perdu quelqu|manque", "c": "CF", "e": "T", "w": ["perdu", "quitté", "brisé", "abandonné", "détruit", "effondré", "vidé", "blessé"]}, {"k": "lacher", "l": "Tu veux tout contrôler, tu n'arrives pas à lâcher", "kw": "tout controler|controle|maitriser|lacher prise|lacher|rigide|crispe|verrouille|anticip", "c": "TS", "e": "P", "w": ["contrôlé", "crispé", "verrouillé", "tendu", "figé", "rigidifié", "bloqué", "retenu"]}, {"k": "corps", "l": "Tu ne ressens plus rien, tu es coupé de ton corps", "kw": "ressens rien|engourdi|anesthesi|coupe de mon corps|deconnecte|vide emotionnel|dissoci", "c": "S", "e": "V", "w": ["anesthésié", "engourdi", "coupé", "déconnecté", "figé", "gelé", "détaché"]}, {"k": "anxiete", "l": "Tu es angoissé, stressé, tu as peur", "kw": "anxiete|angoisse|stress|peur|inquiet|panique|nerveux|tendu", "c": "S", "e": "P", "w": ["stressé", "angoissé", "tendu", "alerté", "crispé", "effrayé", "terrifié", "paniqué"]}, {"k": "dependance", "l": "Tu t'accroches aux autres, tu dépends d'eux", "kw": "dependance|dependant|accroche|jaloux|besoin de l autre|colle a|attach", "c": "C", "e": "PT", "w": ["accroché", "attaché", "collé", "suspendu", "soumis"]}, {"k": "humiliation", "l": "Tu as été humilié, moqué, harcelé", "kw": "humili|moquerie|moque de moi|harcel|ecole|bouc emissaire|ridiculise", "c": "G", "e": "HR", "w": ["humilié", "moqué", "harcelé", "rabaissé", "ridiculisé", "rejeté", "méprisé"]}, {"k": "mere", "l": "Tu étouffes avec ta mère ou ta famille", "kw": "ma mere|maman|elle decide|elle controle|m etouffe|appelle tout le temps|me culpabilise|envahissante|emprise", "c": "F", "e": "RHP", "w": ["étouffé", "envahi", "contrôlé", "culpabilisé", "dominé", "manipulé", "soumis", "dirigé"]}, {"k": "pere", "l": "Tu as manqué d'un père présent", "kw": "mon pere|papa|pere absent|jamais la|pas de pere|distant|froid avec moi|mon pere ne", "c": "F", "e": "TV", "w": ["délaissé", "ignoré", "abandonné", "négligé", "oublié", "rejeté", "déçu"]}, {"k": "conflit", "l": "Tu évites le conflit, tu avales tout", "kw": "conflit|me dispute|affronter|confrontation|dis rien|j encaisse|j avale|laisse faire|dire non", "c": "TCGF", "e": "PH", "w": ["muselé", "effacé", "soumis", "dominé", "écrasé", "figé", "retenu", "réprimé"]}, {"k": "marcher_dessus", "l": "Les gens profitent de toi", "kw": "marcher dessus|profite de moi|abuse de moi|me laisse faire|trop gentil|naif|on m utilise", "c": "TCG", "e": "RH", "w": ["utilisé", "exploité", "dominé", "abusé", "manipulé", "écrasé", "soumis"]}, {"k": "plaire", "l": "Tu fais semblant pour plaire", "kw": "plaire|besoin d etre aime|validation|approbation|qu on m apprecie|bonne impression|faire semblant|jouer un role|masque", "c": "G", "e": "PV", "w": ["joué", "caché", "effacé", "comparé", "évalué", "jugé", "déguisé"]}, {"k": "reconnaissance", "l": "Tu manques de reconnaissance au travail", "kw": "reconnaissance|valorise|sous estime|promotion|collegues|mon travail|mon boulot|au bureau", "c": "T", "e": "RT", "w": ["ignoré", "dévalorisé", "exploité", "méprisé", "négligé", "utilisé", "écrasé"]}, {"k": "autorite_travail", "l": "Tu as du mal avec ton patron ou ta hiérarchie", "kw": "patron|chef|hierarchie|manager|mon responsable|autorite", "c": "T", "e": "RP", "w": ["dominé", "contrôlé", "soumis", "surveillé", "jugé", "écrasé", "intimidé"]}, {"k": "burnout", "l": "Tu es au bout au travail", "kw": "burn out|burnout|plus la force|usure|au bout|ras le bol|plus envie de rien|trop longtemps", "c": "T", "e": "F", "w": ["épuisé", "usé", "vidé", "lessivé", "saturé", "brisé", "écrasé"]}, {"k": "avenir", "l": "Tu ne sais pas quoi faire de ta vie pro", "kw": "avenir|incertain|futur|orientation|reconversion|chomage|sans emploi|sans travail|quoi faire plus tard", "c": "T", "e": "PV", "w": ["perdu", "égaré", "désorienté", "paumé", "bloqué", "suspendu", "dépassé"]}, {"k": "argent", "l": "L'argent te met sous pression", "kw": "argent|fauche|dettes|fins de mois|rarete|pauvre|galere|financier", "c": "T", "e": "PH", "w": ["coincé", "étranglé", "dépassé", "limité", "privé", "humilié", "bloqué"]}, {"k": "reussir", "l": "Tu te sabotes quand ça marche", "kw": "peur de reussir|reussir|succes|me sabote|sabote|auto sabotage|juste avant|des que ca marche", "c": "T", "e": "P", "w": ["freiné", "retenu", "saboté", "bridé", "bloqué", "piégé", "figé", "culpabilisé"]}, {"k": "comparaison", "l": "Tu te compares et tu te sens en retard", "kw": "comparaison|je me compare|les autres reussissent|jalousie|envie|en retard|a cote de|tout le monde y arrive", "c": "G", "e": "HT", "w": ["comparé", "dévalorisé", "rabaissé", "éclipsé", "jugé", "effacé", "écrasé"]}, {"k": "jalousie", "l": "Tu es jaloux ou tu as peur d'être trompé", "kw": "jalousie|jaloux|jalouse|infidele|trompe|surveille|verifie son telephone", "c": "C", "e": "PR", "w": ["trompé", "trahi", "menacé", "contrôlé", "tourmenté", "tendu", "rongé"]}, {"k": "rejet_amoureux", "l": "Tu viens d'être rejeté ou quitté", "kw": "rejet|refuse|ghost|ne repond plus|plaque|quitte|mon ex|rupture amoureuse", "c": "C", "e": "TH", "w": ["rejeté", "quitté", "délaissé", "ignoré", "blessé", "humilié", "écarté"]}, {"k": "engagement", "l": "Tu fuis quand ça devient proche", "kw": "engagement|m engager|m attacher|trop proche|je fuis|distance|m eloigne|peur d aimer", "c": "C", "e": "P", "w": ["retiré", "fermé", "verrouillé", "coupé", "figé", "évité", "détaché"]}, {"k": "idealisation", "l": "Tu te sens petit devant les femmes", "kw": "inaccessible|hors de ma portee|elle est trop bien|me sens petit|intimide par les femmes|belle femme|beaute", "c": "C", "e": "HP", "w": ["intimidé", "déstabilisé", "troublé", "rabaissé", "effacé", "écrasé"]}, {"k": "sexualite", "l": "Tu te bloques dans l'intimité", "kw": "sexualite|sexuel|desir|libido|performance|intimite physique|nu devant", "c": "C", "e": "HP", "w": ["inhibé", "refoulé", "bloqué", "gêné", "coupé", "figé", "tétanisé"]}, {"k": "corps_honte", "l": "Tu as honte de ton physique", "kw": "mon corps|physique|apparence|trop gros|trop maigre|moche|me trouve|miroir|complexe", "c": "S", "e": "H", "w": ["gêné", "exposé", "jugé", "rabaissé", "dévalorisé", "méprisé", "comparé"]}, {"k": "hypersensible", "l": "Tu ressens tout trop fort", "kw": "hypersensible|trop sensible|trop emotif|emotions trop fortes|fleur de peau|ressens tout", "c": "S", "e": "TP", "w": ["submergé", "débordé", "touché", "ébranlé", "exposé", "fragilisé", "secoué"]}, {"k": "cacher", "l": "Tu gardes tout pour toi", "kw": "je garde tout|j en parle pas|je ne dis rien|personne ne sait|je cache|secret|ne montre pas", "c": "SF", "e": "VH", "w": ["fermé", "verrouillé", "caché", "muselé", "retenu", "étouffé", "réprimé", "enfermé"]}, {"k": "regrets", "l": "Tu ressasses le passé", "kw": "regret|j aurais du|erreur du passe|remords|ressasse|rumine|reviens sans cesse", "c": "S", "e": "TH", "w": ["rongé", "hanté", "tourmenté", "coincé", "figé", "accroché"]}, {"k": "rumination", "l": "Ta tête tourne tout le temps", "kw": "pense trop|mental|tete qui tourne|cerveau|ne s arrete pas|surpense|trop reflechir|prise de tete", "c": "S", "e": "PF", "w": ["saturé", "éparpillé", "obsédé", "agité", "envahi", "dépassé", "encombré", "tourmenté"]}, {"k": "indecision", "l": "Tu n'arrives pas à choisir", "kw": "indecis|choisir|decision|hesite|me tromper|dilemme|ne sais pas choisir", "c": "ST", "e": "P", "w": ["tiraillé", "partagé", "divisé", "bloqué", "figé", "perdu"]}, {"k": "changement", "l": "Tu as peur de changer", "kw": "changer|changement|zone de confort|inconnu|rien ne change|toujours pareil", "c": "S", "e": "P", "w": ["enlisé", "retenu", "coincé", "bloqué", "piégé", "verrouillé", "figé"]}, {"k": "vide", "l": "Tu n'as plus envie de rien", "kw": "ennui|vide|rien ne me motive|plus de gout|sans envie|monotone|a quoi bon|sert a rien", "c": "S", "e": "VT", "w": ["vidé", "engourdi", "usé", "démotivé", "détaché", "désabusé"]}, {"k": "tristesse", "l": "Tu es triste, le moral est bas", "kw": "triste|tristesse|moral bas|cafard|envie de pleurer|chagrin", "c": "S", "e": "T", "w": ["accablé", "abattu", "découragé", "blessé", "touché", "brisé", "vidé"]}, {"k": "enfance", "l": "Ton enfance te pèse", "kw": "enfance|ecole|quand j etais petit|college|lycee|mon passe|mes parents m ont", "c": "F", "e": "TH", "w": ["blessé", "humilié", "rejeté", "ignoré", "négligé", "marqué", "programmé"]}, {"k": "conditionnement", "l": "On t'a appris à être comme ça", "kw": "on m a appris|on m a dit|education|conditionne|croyance|schema|toujours fait comme ca", "c": "FS", "e": "V", "w": ["conditionné", "programmé", "formaté", "dressé", "façonné", "éduqué"]}, {"k": "contre_soi", "l": "Tu t'en veux, tu te détestes", "kw": "je m en veux|m en veux|me deteste|me hais|degoute de moi|auto critique|me critique", "c": "S", "e": "HR", "w": ["méprisé", "rongé", "puni", "condamné", "rabaissé", "dévalorisé", "jugé", "écrasé", "blâmé"]}, {"k": "merite_pas", "l": "Tu ne te sens pas le droit d'avoir mieux", "kw": "merite pas|pas le droit|egoiste|culpabilise de me reposer|culpabilise quand je me fais plaisir", "c": "S", "e": "H", "w": ["puni", "privé", "limité", "condamné", "retenu", "bridé"]}, {"k": "repos", "l": "Tu ne sais pas te poser", "kw": "me reposer|repos|detendre|ne sais pas me poser|tout le temps en action|je dois etre utile", "c": "S", "e": "PV", "w": ["pressé", "enchaîné", "occupé", "minuté", "agité", "activé", "lancé", "sollicité", "éparpillé"]}, {"k": "vigilance", "l": "Tu restes sur tes gardes", "kw": "sur mes gardes|mefiant|vigilant|j observe tout|je surveille|me proteger", "c": "G", "e": "P", "w": ["alerté", "crispé", "tendu", "verrouillé", "protégé", "surveillé"]}, {"k": "voix", "l": "Tu n'oses pas dire ce que tu penses", "kw": "ma voix|bafouille|begaie|parler fort|dire ce que je pense|j ose pas dire|prendre la parole", "c": "G", "e": "PH", "w": ["muselé", "bridé", "coupé", "étouffé", "effacé", "retenu", "figé"]}, {"k": "besoins", "l": "Tu n'oses pas demander ce dont tu as besoin", "kw": "mes besoins|j ose pas demander|demander de l aide|dire ce que je veux|exprimer mes besoins", "c": "CTF", "e": "PH", "w": ["oublié", "effacé", "négligé", "muselé", "sacrifié", "étouffé", "retenu", "bridé"]}, {"k": "amis", "l": "Tu te sens à l'écart du groupe", "kw": "amis|copains|pas d amis|a l ecart|exclu du groupe|pas ma place dans le groupe|soiree", "c": "G", "e": "TH", "w": ["exclu", "écarté", "isolé", "effacé", "ignoré", "laissé"]}, {"k": "energie", "l": "Tu n'as plus d'énergie, tu es mou", "kw": "energie|vitalite|paresse|mou|sans energie|motivation physique|sport", "c": "S", "e": "F", "w": ["avachi", "affalé", "usé", "vidé", "lessivé", "démotivé", "engourdi", "essoufflé"]}, {"k": "ecrans", "l": "Tu fuis dans ton téléphone ou les écrans", "kw": "telephone|ecrans|reseaux sociaux|scroll|youtube|jeux video|m evader|me distraire|fuir", "c": "S", "e": "V", "w": ["distrait", "diverti", "détourné", "absorbé", "happé", "anesthésié", "coupé", "déconnecté"]}, {"k": "decevoir_parents", "l": "Tu as peur de décevoir ta famille", "kw": "decevoir mes parents|deception de mes parents|fierte|a la hauteur pour mes parents|pas comme ils voulaient", "c": "F", "e": "H", "w": ["déçu", "comparé", "jugé", "attendu", "exigé", "écrasé", "pressé", "programmé"]}, {"k": "loyaute", "l": "Tu te sens coupable de changer ou de t'éloigner des tiens", "kw": "trahir ma famille|loyaute|quitter la maison|couper les ponts|differente de ma famille|changer devant ma famille", "c": "F", "e": "H", "w": ["tiraillé", "partagé", "divisé", "lié", "attaché", "retenu", "culpabilisé"]}, {"k": "affection", "l": "Tu manques d'affection", "kw": "affection|tendresse|calin|pas aime|manque d amour|besoin d amour|on ne m a jamais dit", "c": "FC", "e": "TV", "w": ["délaissé", "négligé", "ignoré", "privé", "oublié"]}, {"k": "tension_corps", "l": "Tu sens une tension dans le corps", "kw": "tension|noeud|ventre|poitrine|serre|gorge|mal au ventre|boule", "c": "S", "e": "P", "w": ["tendu", "crispé", "noué", "serré", "contracté", "verrouillé", "figé", "alerté"]}];
+const PROB_CTX=[["T","💼 Travail / études"],["C","💕 Couple / femmes"],["F","👪 Famille"],["G","👥 Amis / groupe"],["S","🪞 Moi-même"]];
+const PROB_EMO=[["P","😨 Peur"],["H","😳 Honte"],["R","😠 Colère"],["T","😔 Tristesse"],["F","🥱 Fatigue"],["V","🫥 Vide"]];
+const PROB_SAFETY=/\b(suicid\w*|me tuer|en finir|envie de mourir|veux mourir|mourir|me faire du mal|automutil\w*|me scarifi\w*|viol|viole|violee|agression sexuelle|inceste|attouchement\w*|abus sexuel\w*|violences? conjugales?)\b/;
+let _probWordIndex=null, _probLast=[], probCtx="", probEmo="";
+function _probNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’'`]/g," ").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();}
+function _probWordOf(t){return t.toLowerCase().replace(/^je suis /,"").replace(/^je me suis /,"").replace(/^je me sens /,"").replace(/^je me /,"").replace(/^j'ai été /,"").replace(/^j'(?:ai|étais) /,"").trim().split(" ")[0];}
+function _probIndex(){
+  if(_probWordIndex)return _probWordIndex;
+  _probWordIndex={};
+  DATA.forEach(d=>{const w=_probWordOf(d.text);(_probWordIndex[w]=_probWordIndex[w]||[]).push(d);});
+  return _probWordIndex;
+}
+function _probCardFor(word){
+  const arr=_probIndex()[word]; if(!arr)return null;
+  const wids=workedIds();
+  const open=arr.filter(d=>!wids.has(d.id));
+  if(!open.length)return null;
+  return open.find(d=>pinnedIds.has(d.id))||open[0];
+}
+function _lev1(a,b){ // vrai si distance d'édition <= 1
+  if(a===b)return true; if(Math.abs(a.length-b.length)>1)return false;
+  let i=0,j=0,e=0;
+  while(i<a.length&&j<b.length){
+    if(a[i]===b[j]){i++;j++;continue;}
+    if(++e>1)return false;
+    if(a.length>b.length)i++; else if(a.length<b.length)j++; else{i++;j++;}
+  }
+  return e+(a.length-i)+(b.length-j)<=1;
+}
+const _probKwCache={};
+function _probKw(p){return _probKwCache[p.k]||(_probKwCache[p.k]=p.kw.split("|").map(_probNorm).filter(Boolean));}
+function _probTokMatch(tok,w){
+  if(tok===w)return true;
+  return w.length>=5&&tok.startsWith(w.slice(0,w.length-2)); // "marche" ~ "marcher", "repouss" ~ "repousse"
+}
+function _probKwScore(p,padded,toks){
+  let s=0;
+  _probKw(p).forEach(k=>{
+    if(k.includes(" ")){
+      const ws=k.split(" ");
+      for(let i=0;i+ws.length<=toks.length;i++){
+        if(ws.every((w,j)=>_probTokMatch(toks[i+j],w))){s+=2;return;}
+      }
+      return;
+    }
+    if(toks.some(t=>t.startsWith(k))){s+=1;return;}
+    if(k.length>=7&&toks.some(t=>t[0]===k[0]&&t.length>=k.length-1&&_lev1(t.slice(0,k.length),k)))s+=0.7; // faute de frappe
+  });
+  return s;
+}
+function probFind(raw,ctx,emo){
+  const t=_probNorm(raw), padded=" "+t+" ", toks=t.split(" ").filter(Boolean);
+  if(PROB_SAFETY.test(t))return {safety:true};
+  // 1) mots cités directement (accents respectés : "repousse" ≠ "repoussé")
+  const idx=_probIndex(), direct=[];
+  String(raw||"").toLowerCase().replace(/[’'`]/g," ").split(/[^a-zàâäçéèêëîïôöùûüÿœ-]+/).filter(x=>x.length>=4).forEach(tok=>{
+    [tok,tok.replace(/es$/,""),tok.replace(/s$/,""),tok.replace(/ée$/,"é"),tok.replace(/ées$/,"é"),tok.replace(/és$/,"é"),tok.replace(/ie$/,"i"),tok.replace(/ies$/,"i"),tok.replace(/ue$/,"u"),tok.replace(/ues$/,"u")].forEach(v=>{if(idx[v]&&!direct.includes(v))direct.push(v);});
+  });
+  // 2) profils : mots-clés + contexte + émotion choisis
+  const chips=(ctx?1:0)+(emo?1:0);
+  const all=PROB_PROFILES.map(p=>{
+    const k=_probKwScore(p,padded,toks);
+    const bc=(ctx&&p.c.includes(ctx))?1.5:0, be=(emo&&p.e.includes(emo))?1.5:0;
+    return {p,k,s:k*2+bc+be,chipsOk:(bc>0?1:0)+(be>0?1:0)};
+  });
+  let scored=all.filter(x=>x.k>0);
+  if(!scored.length&&chips>0)scored=all.filter(x=>x.chipsOk===chips); // pas de mot reconnu : on se fie aux boutons
+  scored=scored.sort((a,b)=>b.s-a.s).slice(0,3);
+  const seen=new Set(), out=[];
+  const push=(word)=>{const d=_probCardFor(word);if(!d||seen.has(d.text.toLowerCase()))return;seen.add(d.text.toLowerCase());out.push({d});};
+  direct.forEach(w=>push(w));
+  for(let r=0;r<6;r++)scored.forEach(x=>{const w=x.p.w.filter(z=>idx[z])[r];if(w&&out.length<16)push(w);});
+  return {safety:false,profiles:scored.map(x=>x.p.l),items:out};
+}
+function probRenderChips(){
+  const el=document.getElementById("prob-chips"); if(!el)return;
+  const chip=(code,label,on,fn)=>`<button onclick="${fn}('${code}')" style="padding:6px 11px;border-radius:16px;border:1px solid ${on?"var(--accent)":"var(--border-md)"};background:${on?"rgba(200,184,154,0.16)":"transparent"};color:${on?"var(--accent)":"var(--text-muted)"};font-size:0.74rem;font-family:inherit;cursor:pointer;white-space:nowrap;">${label}</button>`;
+  el.innerHTML=`<div style="font-size:0.72rem;color:var(--text-faint);margin:10px 0 6px;">Pour affiner : où ça se passe ?</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">${PROB_CTX.map(([c,l])=>chip(c,l,probCtx===c,"probSetCtx")).join("")}</div>
+    <div style="font-size:0.72rem;color:var(--text-faint);margin:10px 0 6px;">Et qu'est-ce que tu ressens le plus ?</div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">${PROB_EMO.map(([c,l])=>chip(c,l,probEmo===c,"probSetEmo")).join("")}</div>`;
+}
+function probSetCtx(c){probCtx=(probCtx===c)?"":c;probRenderChips();probRun(true);}
+function probSetEmo(c){probEmo=(probEmo===c)?"":c;probRenderChips();probRun(true);}
+function probRun(fromChip){
+  const ta=document.getElementById("prob-input"), box=document.getElementById("prob-results");
+  if(!ta||!box)return;
+  const raw=ta.value.trim();
+  if(raw.length<3&&!probCtx&&!probEmo){box.innerHTML=fromChip?"":`<div style="font-size:0.8rem;color:var(--text-faint);padding:8px 2px;">Écris une phrase avec tes mots : ce que tu vis, ce que tu évites, ce qui te pèse. Ou choisis juste où ça se passe et ce que tu ressens.</div>`;return;}
+  const r=probFind(raw,probCtx,probEmo);
+  if(r.safety){
+    box.innerHTML=`<div style="padding:14px;border-radius:var(--radius-lg);border:1px solid rgba(230,120,100,0.45);background:rgba(230,120,100,0.07);font-size:0.85rem;line-height:1.6;color:var(--text);">
+      <b>Ce que tu décris dépasse le cadre de cet outil.</b><br>Parles-en à un professionnel de santé ou à ton médecin. Si tu penses à te faire du mal ou si tu es en danger : <b>3114</b> (prévention du suicide, 24h/24, gratuit) ou <b>15 / 112</b> en urgence.<br>Ton coach pourra aussi t'aider à t'orienter.</div>`;
+    return;
+  }
+  _probLast=r.items.map(x=>x.d.id);
+  if(!r.items.length){
+    box.innerHTML=`<div style="font-size:0.82rem;color:var(--text-muted);line-height:1.55;padding:10px 2px;">Je n'ai rien trouvé avec ces mots. Essaie avec ce que tu <b>ressens</b> (« j'ai honte », « je suis bloqué ») ou ce que tu <b>évites</b> (« je n'ose pas parler »). Les boutons ci-dessus peuvent aussi t'aider.</div>`;
+    return;
+  }
+  probRenderList(r.profiles);
+}
+function probRenderList(profiles){
+  const box=document.getElementById("prob-results"); if(!box)return;
+  const items=_probLast.map(id=>DATA.find(d=>d.id===id)).filter(Boolean);
+  const todo=items.filter(d=>!pinnedIds.has(d.id));
+  window._probProfiles=profiles||window._probProfiles||[];
+  const pr=window._probProfiles;
+  box.innerHTML=`${pr.length?`<div style="font-size:0.78rem;color:var(--text-muted);line-height:1.5;margin:4px 2px 10px;">Ce que je lis : ${pr.map(p=>`<b>${p}</b>`).join(" · ")}.<br><span style="color:var(--text-faint);">Ce sont des pistes, pas un diagnostic. Garde seulement ce qui te touche vraiment dans le corps.</span></div>`:""}
+  ${items.map(d=>{const on=pinnedIds.has(d.id);return `<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--surface);">
+    <div style="flex:1;min-width:0;"><div style="font-size:0.88rem;font-weight:600;color:var(--text);">${d.text}</div><div style="font-size:0.68rem;color:var(--text-faint);margin-top:2px;">${d.cat}</div></div>
+    ${on?`<div style="font-size:0.72rem;color:#6bc46b;font-weight:600;white-space:nowrap;">✓ Dans ta liste</div>`
+        :`<button onclick="probPin(${d.id})" style="padding:7px 12px;border-radius:var(--radius);border:1px solid rgba(200,184,154,0.45);background:rgba(200,184,154,0.1);color:var(--accent);font-size:0.78rem;font-family:inherit;cursor:pointer;white-space:nowrap;">C'est moi</button>`}
+  </div>`;}).join("")}
+  ${todo.length>1?`<button onclick="probPinAll()" style="width:100%;margin-top:6px;padding:11px;border-radius:var(--radius-lg);border:1px solid var(--accent);background:rgba(200,184,154,0.1);color:var(--accent);font-size:0.85rem;font-weight:600;font-family:inherit;cursor:pointer;">Ajouter les ${todo.length} à ma liste</button>`:""}`;
+}
+async function probPin(id){
+  try{await togglePin(id);}catch(e){}
+  probRenderList(null);
+  try{showToast("📌 Ajouté à ta liste");}catch(e){}
+}
+async function probPinAll(){
+  for(const id of _probLast){if(!pinnedIds.has(id)){try{await togglePin(id);}catch(e){}}}
+  probRenderList(null);
+  try{showToast("📌 Ajoutées à ta liste");}catch(e){}
+}
+function probCardHtml(){
+  probCtx="";probEmo="";
+  setTimeout(probRenderChips,0);
+  return `<div style="margin-bottom:1.5rem;padding:14px;border-radius:var(--radius-lg);border:1px solid var(--border-md);background:var(--surface);">
+    <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px;">Tu ne sais pas par où commencer ?</div>
+    <div style="font-size:0.88rem;color:var(--text);margin-bottom:10px;line-height:1.45;">Écris ton problème avec tes mots. Je te propose des identités à travailler.</div>
+    <textarea id="prob-input" rows="3" placeholder="Ex : je repousse tout, j'ai peur de ce que les autres pensent de moi…" style="width:100%;box-sizing:border-box;padding:10px 12px;background:var(--surface2);border:1px solid var(--border-md);border-radius:var(--radius);color:var(--text);font-size:0.88rem;font-family:inherit;resize:vertical;outline:none;"></textarea>
+    <button onclick="probRun()" style="width:100%;margin-top:8px;padding:12px;border-radius:var(--radius-lg);border:1px solid var(--accent);background:rgba(200,184,154,0.12);color:var(--accent);font-size:0.9rem;font-weight:600;font-family:inherit;cursor:pointer;">Trouver mes identités</button>
+    <div id="prob-chips"></div>
+    <div id="prob-results" style="margin-top:10px;"></div>
+  </div>`;
+}
 
 // ---- Doublons : une identité présente sous 2 ids n'est comptée / proposée qu'une fois ----
 function uniqCards(arr){
